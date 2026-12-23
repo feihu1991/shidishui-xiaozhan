@@ -929,9 +929,9 @@ function paintBanners(ctx, layout, state, palette, now) {
     ctx.lineJoin = 'round';
     ctx.lineWidth = 9;
     ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-    ctx.strokeText(text, (layout.board.left + layout.board.right) / 2, layout.board.top + 36);
+    ctx.strokeText(text, (layout.board.left + layout.board.right) / 2, layout.board.top - 24);
     ctx.fillStyle = '#13734A';
-    ctx.fillText(text, (layout.board.left + layout.board.right) / 2, layout.board.top + 36);
+    ctx.fillText(text, (layout.board.left + layout.board.right) / 2, layout.board.top - 24);
     ctx.restore();
   }
 
