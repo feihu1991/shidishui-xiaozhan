@@ -91,12 +91,6 @@ function throttle(name, gap) {
   return true;
 }
 
-function panForIndex(index) {
-  if (!Number.isFinite(index)) return 0;
-  const col = index % 6;
-  return ((col + 0.5) / 6) * 2 - 1;
-}
-
 export function playSfx(name, data = {}) {
   const ctx = getContext();
   if (!ctx) return;
@@ -113,23 +107,11 @@ export function playSfx(name, data = {}) {
 
   const source = ctx.createBufferSource();
   source.buffer = buffer;
-  if (name === 'hit' || name === 'burst') {
-    const chain = Math.max(1, data.chain || 1);
-    source.playbackRate.value = Math.min(1.55, 1 + (chain - 1) * 0.045);
-  }
 
   const gain = ctx.createGain();
   gain.gain.value = VOLUME[name] ?? 0.7;
   source.connect(gain);
-
-  if (typeof ctx.createStereoPanner === 'function') {
-    const panner = ctx.createStereoPanner();
-    panner.pan.value = panForIndex(data.index);
-    gain.connect(panner);
-    panner.connect(ctx.destination);
-  } else {
-    gain.connect(ctx.destination);
-  }
+  gain.connect(ctx.destination);
 
   try {
     source.start();
